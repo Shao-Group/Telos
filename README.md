@@ -32,6 +32,28 @@ conda install -c bioconda -c conda-forge telos
 
 
 
+## Try the bundled toy example
+
+The repository includes an 8.1 MB PacBio long-read fixture for testing a pretrained
+PacBio model bundle. It contains an indexed BAM, StringTie assembly, regional
+GENCODE reference, and gffcompare tmap for 108 transcripts from 2 Mb regions on
+chr1 and chr11.
+
+Download and extract `telos-models-pacbio-v2.0.0.tar.gz` from the
+[Telos pretrained models on Zenodo](https://doi.org/10.5281/zenodo.22081066), then run:
+
+```bash
+telos predict \
+  --bam examples/data/reads.bam \
+  --gtf examples/data/assembly.gtf \
+  --model-dir /path/to/telos-models-pacbio-v2.0.0/models \
+  --config /path/to/telos-models-pacbio-v2.0.0/config.yaml \
+  --outdir out/pretrained-pacbio \
+  --backend both
+```
+
+See `[examples/README.md](examples/README.md)` for details, and regeneration commands. The 108-transcript fixture is a functional smoke test, not a biological benchmark.
+
 ## Commands at a glance
 
 
@@ -80,13 +102,13 @@ Telos reads abundance from transcript attribute `cov "..."`.
 ```bash
 # IsoQuant: TPM → cov
 telos prepare-gtf \
-  --gtf OUT.transcript_models.gtf \
-  --tpm OUT.transcript_model_tpm.tsv \
+  --gtf OUT.transcript_models.gtf \ #path to the gtf file produced by IsoQuant
+  --tpm OUT.transcript_model_tpm.tsv \ #path to the transcript abundance file produced by IsoQuant
   --outdir prepared
 
 # StringTie / Scallop2: build tmap for training
 telos prepare-gtf \
-  --gtf stringtie.gtf \
+  --gtf stringtie.gtf \ 
   --ref-gtf gencode.gtf \
   --make-tmap \
   --outdir prepared
@@ -195,8 +217,8 @@ Use the **same** `--config` for `predict` if you changed feature-extraction sett
 
 ## Pretrained models
 
-Weights are **not** in git (large joblibs). Download a modality bundle from the GitHub
-Release / Zenodo (links TBD) and point `--model-dir` at its `models/` folder.
+Weights are **not** in this github repository. Download the appropriate modality bundle from the [Telos pretrained model repository on Zenodo](https://doi.org/10.5281/zenodo.22081066),
+extract it, and point `--model-dir` at its `models/` folder.
 
 
 | Bundle        | Train sample | Assemblers           | Use for          |
@@ -211,7 +233,8 @@ Release / Zenodo (links TBD) and point `--model-dir` at its `models/` folder.
 telos predict \
   --bam your.sorted.bam \
   --gtf your.assembly.gtf \
-  --model-dir telos-models-ont-cdna/models \
+  --model-dir telos-models-ont-cdna-v2.0.0/models \
+  --config telos-models-ont-cdna-v2.0.0/config.yaml \
   --outdir predict_out
 ```
 

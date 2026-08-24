@@ -8,6 +8,8 @@ __pycache__/
 
 # Local / personal experiment artifacts (do not publish)
 data/
+!examples/data/
+!examples/data/**
 out/
 data_train/
 logs/
@@ -28,4 +30,5 @@ TOOL_PLAN.md
 configs/
 !src/telos/configs/
 !src/telos/configs/stage1.defaults.yaml
-release_assets/
+release_assets/*
+!release_assets/README.md
